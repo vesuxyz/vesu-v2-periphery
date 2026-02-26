@@ -649,12 +649,13 @@ mod Test_2386336_Multiply {
         let usdc_balance_before = usdc.balanceOf(user);
         let usdt_balance_before = usdt.balanceOf(user);
 
+        let sub_margin = 2000_000_000_u128;
         let decrease_lever_params = DecreaseLeverParams {
             pool: pool.contract_address,
             collateral_asset: usdc.contract_address,
             debt_asset: eth.contract_address,
             user,
-            sub_margin: 0_u128,
+            sub_margin: sub_margin,
             recipient: user,
             lever_swap: array![
                 Swap {
@@ -690,11 +691,11 @@ mod Test_2386336_Multiply {
 
         let lever_swap: @Swap = (decrease_lever_params.lever_swap[0]);
         let lever_swap_amount: u256 = (*lever_swap.token_amount.amount.mag).into();
-        assert!(collateral == collateral_amount - lever_swap_amount);
+        assert!(collateral == collateral_amount - lever_swap_amount - sub_margin.into());
 
         assert!(usdc.balanceOf(user) == usdc_balance_before);
         assert!(usdt.balanceOf(user) >= usdt_balance_before);
-        assert!(usdt.balanceOf(user) <= usdt_balance_before + decrease_lever_params.sub_margin.into());
+        assert!(usdt.balanceOf(user) > usdt_balance_before);
     }
 
     #[test]
