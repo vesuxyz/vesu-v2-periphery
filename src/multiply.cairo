@@ -403,7 +403,7 @@ pub mod Multiply {
 
             // apply weights to withdraw_swap token amounts
             withdraw_swap =
-                apply_weights(withdraw_swap, withdraw_swap_weights, i129 { mag: residual_collateral, sign: true });
+                apply_weights(withdraw_swap, withdraw_swap_weights, i129 { mag: residual_collateral, sign: false });
 
             // collateral_asset to arbitrary_asset
             // token_amount is always positive, limit_amount is min. amount out:
