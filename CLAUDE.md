@@ -23,6 +23,6 @@ Keep the scope for the current task small enough to target ~100-200 lines of cod
 
 ## Pushing
 
-Before commiting code always test (scarb run test) and format (scarb fmt) code first.
+Before commiting code always test (./scripts/test.sh) and format (scarb fmt) code first. The test script regenerates `Scarb.toml` from `Scarb.toml.template`, rotating the fork block per test subset (`Test_2386336_*` and `Test_3845057_*`); plain `scarb run test` runs every test against a single block and produces false negatives. Requires `MAINNET_RPC_URL` in `.env`.
 
 Never append "co-authored by Claude" to commit messages.
