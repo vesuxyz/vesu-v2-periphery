@@ -31,7 +31,9 @@ export async function setup(network: string | undefined) {
 async function loadAccounts(provider: RpcProvider, isDevnet: boolean) {
   if (isDevnet) {
     const predeployed = await predeployedAccounts(provider);
-    const all = predeployed.map(({ address, private_key }) => new Account(provider, address, private_key));
+    const all = predeployed.map(
+      ({ address, private_key }) => new Account({ provider, address, signer: private_key }),
+    );
     const [deployer, owner, lender, borrower] = all;
     return [deployer, { owner, lender, borrower }] as const;
   }
@@ -39,7 +41,11 @@ async function loadAccounts(provider: RpcProvider, isDevnet: boolean) {
   if (!process.env.ADDRESS || !process.env.PRIVATE_KEY) {
     throw new Error("Missing ADDRESS or ACCOUNT_PRIVATE_KEY env var");
   }
-  const deployer = new Account(provider, process.env.ADDRESS, process.env.PRIVATE_KEY);
+  const deployer = new Account({
+    provider,
+    address: process.env.ADDRESS,
+    signer: process.env.PRIVATE_KEY,
+  });
   return [deployer, { owner: deployer, lender: deployer, borrower: deployer }] as const;
 }
 
