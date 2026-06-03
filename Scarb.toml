@@ -35,10 +35,12 @@ block_id.number = "3845057"
 liquidate = { path = "src/liquidate.cairo" }
 migrate = { path = "src/migrate.cairo" }
 multiply = { path = "src/multiply.cairo" }
+referrals = { path = "src/referrals.cairo" }
 
 [scripts]
 buildRelease = "scarb --profile release build"
 deployLiquidate = "scarb --profile release build && node --loader ts-node/esm ./scripts/deployLiquidate.ts"
 deployMultiply = "scarb --profile release build && node --loader ts-node/esm ./scripts/deployMultiply.ts"
 deployMigrate = "scarb --profile release build && node --loader ts-node/esm ./scripts/deployMigrate.ts"
+deployReferrals = "scarb --profile release build && node --loader ts-node/esm ./scripts/deployReferrals.ts"
 test = "snforge test --max-n-steps 100000000"

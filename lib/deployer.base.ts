@@ -9,12 +9,12 @@ export class BaseDeployer extends Account {
     { address, signer }: Account,
     private alreadyDeclared: Record<string, string> = {},
   ) {
-    super(provider, address, signer);
+    super({ provider, address, signer });
   }
 
   async loadContract(contractAddress: string) {
     const { abi } = await this.getClassAt(contractAddress);
-    return new Contract(abi, contractAddress, this.provider);
+    return new Contract({ abi, address: contractAddress, providerOrAccount: this.provider });
   }
 
   async declareCached(name: string) {
@@ -47,8 +47,11 @@ export class BaseDeployer extends Account {
     const salt = randomHex(); // use "0" for deterministic address
     const contractAddress = hash.calculateContractAddressFromHash(salt, classHash, constructorCalldata, 0);
     const { abi } = payload.contract as CompiledContract;
-    const contract = new Contract(abi, contractAddress, this.provider);
-    const calls = this.buildUDCContractPayload({ classHash, salt, constructorCalldata, unique: false });
+    const contract = new Contract({ abi, address: contractAddress, providerOrAccount: this.provider });
+    const { calls } = this.deployer.buildDeployerCall(
+      { classHash, salt, constructorCalldata, unique: false },
+      this.address,
+    );
     return [contract, calls] as const;
   }
 }
